@@ -1,0 +1,180 @@
+<section class="dashboard-page">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>Dashboard</h1>
+      <p>Welcome back! Here's your overview</p>
+    </div>
+    <div class="user-info-card" *ngIf="auth.user$ | async as user">
+      <img *ngIf="user.photoURL" [src]="user.photoURL" class="user-avatar-large" alt="Profile">
+      <div *ngIf="!user.photoURL" class="user-avatar-large placeholder">
+        {{ (user.email || 'U').charAt(0).toUpperCase() }}
+      </div>
+      <div class="user-details">
+        <h3>{{ user.email }}</h3>
+        <span class="user-status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+          Active
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon primary">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <h4>Total Favorites</h4>
+        <p class="stat-number">{{ (favoritesCount$ | async) || 0 }}</p>
+        <span class="stat-label">Saved items</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon success">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="9" cy="21" r="1" stroke-width="2"/>
+          <circle cx="20" cy="21" r="1" stroke-width="2"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <h4>Cart Items</h4>
+        <p class="stat-number">{{ (cartCount$ | async) || 0 }}</p>
+        <span class="stat-label">Ready to checkout</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon warning">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="2" y="7" width="20" height="14" rx="2" stroke-width="2"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <h4>Total Value</h4>
+        <p class="stat-number">${{ (cartTotal$ | async) || 0 }}</p>
+        <span class="stat-label">Cart value</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon secondary">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2"/>
+          <circle cx="12" cy="7" r="4" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <h4>Account Status</h4>
+        <p class="stat-number">Active</p>
+        <span class="stat-label">All systems go</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="content-card">
+      <div class="card-header">
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" stroke-width="2"/>
+            <path d="M2 17l10 5 10-5" stroke-width="2"/>
+            <path d="M2 12l10 5 10-5" stroke-width="2"/>
+          </svg>
+          Key Features
+        </h3>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          Protected route with authentication guard
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          Firebase Auth controls access
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          Real-time favorites and cart sync
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          Firestore data persistence
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          Progressive Web App functionality
+        </li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <div class="card-header">
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke-width="2"/>
+</svg>
+Quick Actions
+</h3>
+</div>
+<div class="action-buttons">
+<a routerLink="/products" class="action-btn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<circle cx="11" cy="11" r="8" stroke-width="2"/>
+<path d="m21 21-4.35-4.35" stroke-width="2"/>
+</svg>
+Browse Products
+</a>
+<a routerLink="/favorites" class="action-btn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-width="2"/>
+</svg>
+View Favorites
+</a>
+<a routerLink="/cart" class="action-btn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<circle cx="9" cy="21" r="1" stroke-width="2"/>
+<circle cx="20" cy="21" r="1" stroke-width="2"/>
+<path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" stroke-width="2"/>
+</svg>
+Go to Cart
+</a>
+<a routerLink="/profile" class="action-btn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2"/>
+<circle cx="12" cy="7" r="4" stroke-width="2"/>
+</svg>
+Edit Profile
+</a>
+</div>
+</div>
+  </div>
+  <div class="info-banner">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="12" cy="12" r="10" stroke-width="2"/>
+      <line x1="12" y1="16" x2="12" y2="12" stroke-width="2"/>
+      <line x1="12" y1="8" x2="12.01" y2="8" stroke-width="2"/>
+    </svg>
+    <div>
+      <h4>Dashboard Access</h4>
+      <p>This page is only accessible to authenticated users. Your data is synced with Firebase Firestore.</p>
+    </div>
+  </div>
+</section>

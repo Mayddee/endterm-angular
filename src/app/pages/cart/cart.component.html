@@ -1,0 +1,49 @@
+<!-- <section class="page">
+  <h1>Cart</h1>
+
+  <div *ngIf="cart$ | async as items">
+    <p *ngIf="items.length === 0">Cart is empty.</p>
+
+    <div class="row" *ngFor="let p of items">
+      <img class="img" [src]="p.images?.[0]" alt="" />
+      <div class="info">
+        <a [routerLink]="['/products', p.slug]">{{ p.title }}</a>
+        <div class="muted">{{ p.category?.name }}</div>
+      </div>
+      <div class="price">$ {{ p.price }}</div>
+      <button (click)="remove(p.id)">Remove</button>
+    </div>
+
+    <div class="footer" *ngIf="items.length > 0">
+      <div class="total" *ngIf="total$ | async as total">Total: $ {{ total }}</div>
+      <button (click)="clear()">Clear cart</button>
+    </div>
+  </div>
+</section> -->
+
+<section class="page">
+  <h1>Cart</h1>
+
+  <div *ngIf="cart$ | async as items">
+    <p *ngIf="items.length === 0">Cart is empty.</p>
+
+    <div class="row" *ngFor="let p of items">
+      <img class="img" [src]="p.images[0]" alt="" />
+
+      <div class="info">
+        <a [routerLink]="['/products', p.slug]">{{ p.title }}</a>
+        <div class="muted">{{ p.category.name }}</div>
+      </div>
+
+      <div class="price">$ {{ p.price }}</div>
+      <button (click)="remove(p.id)">Remove</button>
+    </div>
+
+    <div class="footer" *ngIf="items.length > 0">
+      <div class="total" *ngIf="total$ | async as total">
+        Total: $ {{ total }}
+      </div>
+      <button (click)="clear()">Clear cart</button>
+    </div>
+  </div>
+</section>

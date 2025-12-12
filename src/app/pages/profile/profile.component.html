@@ -1,0 +1,148 @@
+<section class="profile-page">
+  <div class="profile-container" *ngIf="user$ | async as user">
+    <div class="profile-header">
+      <h1>Your Profile</h1>
+      <p>Manage your account settings and preferences</p>
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-card">
+        <div class="avatar-section">
+          <div class="avatar-wrapper">
+            <img
+              *ngIf="photoUrl; else placeholder"
+              [src]="photoUrl"
+              class="profile-avatar"
+              alt="Profile picture"
+            />
+            <ng-template #placeholder>
+              <div class="profile-avatar-placeholder">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2"/>
+                  <circle cx="12" cy="7" r="4" stroke-width="2"/>
+                </svg>
+              </div>
+            </ng-template>
+            
+            <label class="upload-btn" [class.uploading]="uploading">
+              <input
+                type="file"
+                accept="image/png, image/jpeg, image/jpg, image/webp"
+                (change)="onFileChange($event)"
+                [disabled]="uploading"
+              />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-width="2"/>
+                <polyline points="17 8 12 3 7 8" stroke-width="2"/>
+                <line x1="12" y1="3" x2="12" y2="15" stroke-width="2"/>
+              </svg>
+              {{ uploading ? 'Uploading...' : 'Change Photo' }}
+            </label>
+          </div>
+
+          <div class="upload-progress" *ngIf="uploading">
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+            </div>
+            <span class="progress-text">{{ uploadProgress }}%</span>
+          </div>
+
+          <p class="upload-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10" stroke-width="2"/>
+              <line x1="12" y1="16" x2="12" y2="12" stroke-width="2"/>
+              <line x1="12" y1="8" x2="12.01" y2="8" stroke-width="2"/>
+            </svg>
+            Upload JPG, PNG or WEBP (max 5MB). Image will be compressed automatically.
+          </p>
+        </div>
+
+        <div class="info-section">
+          <h2>Account Information</h2>
+          
+          <div class="info-group">
+            <label>Email Address</label>
+            <div class="info-value">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-width="2"/>
+                <polyline points="22,6 12,13 2,6" stroke-width="2"/>
+              </svg>
+              {{ user.email }}
+            </div>
+          </div>
+
+          <div class="info-group">
+            <label>User ID</label>
+            <div class="info-value">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2"/>
+                <circle cx="12" cy="7" r="4" stroke-width="2"/>
+              </svg>
+              {{ user.uid }}
+            </div>
+          </div>
+
+          <div class="info-group">
+            <label>Account Status</label>
+            <div class="info-value status-active">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+              Active & Verified
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <a routerLink="/dashboard" class="btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="7" height="7" stroke-width="2"/>
+                <rect x="14" y="3" width="7" height="7" stroke-width="2"/>
+                <rect x="14" y="14" width="7" height="7" stroke-width="2"/>
+                <rect x="3" y="14" width="7" height="7" stroke-width="2"/>
+              </svg>
+              Go to Dashboard
+            </a>
+            <button class="btn-danger" (click)="auth.logout()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-width="2"/>
+                <polyline points="16 17 21 12 16 7" stroke-width="2"/>
+                <line x1="21" y1="12" x2="9" y2="12" stroke-width="2"/>
+              </svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-banner">
+        <div class="feature-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          <div>
+            <h4>Compressed Storage</h4>
+            <p>Images are automatically compressed to save space</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          <div>
+            <h4>Cloud Sync</h4>
+            <p>Your profile is synced with Firebase Firestore</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12" stroke-width="2"/>
+          </svg>
+          <div>
+            <h4>Secure Storage</h4>
+            <p>All data is encrypted and stored securely</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

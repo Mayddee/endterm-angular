@@ -1,0 +1,50 @@
+<div class="signup-container">
+  <h1>Signup</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-group">
+      <input 
+        type="email" 
+        placeholder="Email" 
+        formControlName="email"
+        [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+      />
+      <span class="error-hint" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+        Please enter a valid email
+      </span>
+    </div>
+    
+    <div class="form-group">
+      <input 
+        type="password" 
+        placeholder="Password (min 6 characters)" 
+        formControlName="password"
+        [class.invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+      />
+      <span class="error-hint" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+        Password must be at least 6 characters
+      </span>
+    </div>
+    
+    <div class="form-group">
+      <input 
+        type="password" 
+        placeholder="Repeat password" 
+        formControlName="repeat"
+        [class.invalid]="form.get('repeat')?.invalid && form.get('repeat')?.touched"
+      />
+    </div>
+    
+    <button 
+      type="submit" 
+      [disabled]="loading || form.invalid"
+    >
+      {{ loading ? 'Creating account...' : 'Create account' }}
+    </button>
+  </form>
+  
+  <p class="error" *ngIf="error">{{ error }}</p>
+  
+  <p class="login-link">
+    Already have an account? <a routerLink="/login">Login here</a>
+  </p>
+</div>

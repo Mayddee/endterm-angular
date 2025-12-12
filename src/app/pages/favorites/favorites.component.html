@@ -1,0 +1,26 @@
+
+<section class="page">
+  <h1>Favorites</h1>
+
+  <div class="grid" *ngIf="favorites$ | async as items">
+    <p *ngIf="items.length === 0">No favorites yet.</p>
+
+    <article class="card" *ngFor="let p of items">
+      <img class="img" [src]="p.images[0]" alt="" />
+
+      <div class="content">
+        <h3>
+          <a [routerLink]="['/products', p.slug]">{{ p.title }}</a>
+        </h3>
+
+        <p>$ {{ p.price }} • {{ p.category.name }}</p>
+
+        <div class="actions">
+          <button (click)="remove(p)">Remove</button>
+          <button (click)="addCart(p)">Add to cart</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+

@@ -1,0 +1,35 @@
+<div class="login-container">
+  <h1>Login</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-group">
+      <input 
+        type="email" 
+        placeholder="Email" 
+        formControlName="email"
+        [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+      />
+    </div>
+    
+    <div class="form-group">
+      <input 
+        type="password" 
+        placeholder="Password" 
+        formControlName="password"
+        [class.invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+      />
+    </div>
+    
+    <button 
+      type="submit" 
+      [disabled]="loading || form.invalid"
+    >
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+  
+  <p class="error" *ngIf="error">{{ error }}</p>
+  
+  <p class="signup-link">
+    Don't have an account? <a routerLink="/signup">Sign up here</a>
+  </p>
+</div>

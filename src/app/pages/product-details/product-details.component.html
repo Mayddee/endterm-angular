@@ -1,0 +1,33 @@
+<section class="page" *ngIf="vm$ | async as vm">
+  <p class="error" *ngIf="vm.error">{{ vm.error }}</p>
+
+  <ng-container *ngIf="vm.product as p">
+    <a class="back" routerLink="/products">← Back to Products</a>
+
+    <div class="layout">
+      <div class="gallery">
+        <img class="hero" [src]="p.images?.[0]" alt="" />
+        <div class="thumbs">
+          <img class="thumb" *ngFor="let img of p.images" [src]="img" alt="" />
+        </div>
+      </div>
+
+      <div class="info">
+        <h1>{{ p.title }}</h1>
+
+        <!-- 7+ fields shown: id, title, slug, price, description, category.name, category.slug, images count -->
+        <p><strong>ID:</strong> {{ p.id }}</p>
+        <p><strong>Slug:</strong> {{ p.slug }}</p>
+        <p><strong>Price:</strong> $ {{ p.price }}</p>
+        <p><strong>Category:</strong> {{ p.category?.name }} ({{ p.category?.slug }})</p>
+        <p><strong>Images:</strong> {{ p.images?.length }}</p>
+        <p class="desc"><strong>Description:</strong> {{ p.description }}</p>
+
+        <div class="actions">
+          <button (click)="toggleFav(p)">{{ isFav(p.id) ? '★ Saved' : '☆ Save' }}</button>
+          <button (click)="addCart(p)">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</section>
